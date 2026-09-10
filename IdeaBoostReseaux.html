@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="IdeaBoostReseaux — assistant IA pour créateurs.">
+<title>IdeaBoostReseaux — AI</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#0b0d10;--sidebar:#101216;--surface:#15181d;--surface2:#1b1f26;--line:#292e37;--text:#f4f5f7;--muted:#9ba3af;--accent:#8b6cff;--accent2:#a892ff}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow:hidden}
+button{font:inherit}.app{height:100vh;display:flex}
+.sidebar{width:270px;background:var(--sidebar);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:12px}
+.brand{height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 8px 8px;font-weight:850}
+.brand span{color:var(--accent2)}
+.icon-btn{border:0;background:transparent;color:#cbd1dc;cursor:pointer;border-radius:9px;width:36px;height:36px}
+.icon-btn:hover{background:#1c2027}
+.new-chat{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:#171a20;color:#eef0f4;border-radius:10px;padding:11px 12px;cursor:pointer;font-weight:700;text-align:left;margin:4px 0 18px}
+.new-chat:hover{background:#1e222a}
+.section-label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#697282;padding:0 9px 8px}
+.history{overflow:auto;flex:1}
+.history-item{display:flex;gap:9px;align-items:center;padding:9px 10px;border-radius:8px;color:#b9c0cb;font-size:13px;cursor:pointer;white-space:nowrap;overflow:hidden}
+.history-item:hover,.history-item.active{background:#1a1e25;color:#f3f4f6}
+.history-item span:last-child{overflow:hidden;text-overflow:ellipsis}
+.account{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.account-btn{width:100%;border:0;background:transparent;color:#dce0e7;padding:10px;border-radius:9px;text-align:left;cursor:pointer}
+.account-btn:hover{background:#1a1e25}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{height:60px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 18px}
+.model{display:flex;align-items:center;gap:7px;font-weight:750;color:#e9ebef}
+.model small{color:#8f98a7;font-weight:500}
+.top-actions{display:flex;gap:3px}
+.mobile-menu{display:none}
+.chat{flex:1;overflow:auto}
+.chat-inner{width:min(850px,calc(100% - 32px));margin:auto;padding:30px 0 150px}
+.welcome{text-align:center;padding:11vh 0 20px}
+.logo-mark{width:54px;height:54px;margin:0 auto 22px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#8b6cff,#5b43d7);font-size:25px;font-weight:900;box-shadow:0 12px 35px #0006}
+.welcome h1{font-size:32px;margin:0 0 10px;letter-spacing:-1px}
+.welcome p{color:var(--muted);margin:0 auto;max-width:570px;line-height:1.6}
+.suggestions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:30px auto 0;max-width:720px}
+.suggestion{border:1px solid var(--line);background:#111419;color:#dce0e7;border-radius:12px;padding:14px;text-align:left;cursor:pointer}
+.suggestion:hover{background:#191d24;border-color:#3a414d}
+.suggestion b{display:block;margin-bottom:4px;font-size:13px}.suggestion span{font-size:12px;color:#858e9e}
+.msg{display:flex;gap:15px;padding:25px 10px;line-height:1.7;font-size:15px}
+.msg.user{background:transparent}.msg.ai{background:#101318;border:1px solid #1d222a;border-radius:14px;margin:8px 0}
+.avatar{width:31px;height:31px;border-radius:9px;flex:0 0 31px;display:grid;place-items:center;font-size:11px;font-weight:850;background:#242a34;color:#e6e9ef}
+.ai .avatar{background:#302567;color:#ddd4ff}
+.content{min-width:0;flex:1;overflow-wrap:anywhere}
+.content p{margin:0 0 12px}.content p:last-child{margin-bottom:0}
+.content ul{margin:6px 0 12px;padding-left:22px}.content li{margin:6px 0}
+.content code{background:#20252e;border:1px solid #303641;padding:2px 5px;border-radius:5px}
+.typing{display:flex;gap:5px;align-items:center;height:25px}.typing i{width:6px;height:6px;border-radius:50%;background:#8d97a6;animation:b 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+.composer-wrap{position:fixed;bottom:0;left:270px;right:0;background:linear-gradient(transparent,var(--bg) 35%);padding:30px 16px 16px}
+.composer{width:min(850px,100%);margin:auto;background:#171a20;border:1px solid #343a45;border-radius:17px;padding:10px 11px;box-shadow:0 10px 35px #0008}
+textarea{width:100%;border:0;outline:0;resize:none;background:transparent;color:white;font:inherit;font-size:15px;line-height:1.5;max-height:180px;min-height:46px;padding:7px 7px 3px}
+textarea::placeholder{color:#747d8c}
+.composer-row{display:flex;align-items:center;justify-content:space-between}
+.tools{display:flex;gap:3px}
+.tool{border:0;background:transparent;color:#9da6b5;padding:7px 9px;border-radius:8px;cursor:pointer;font-size:13px}
+.tool:hover{background:#242932;color:white}
+.send{border:0;width:34px;height:34px;border-radius:10px;background:#eeeef2;color:#11131a;cursor:pointer;font-weight:900}
+.send:disabled{opacity:.35;cursor:default}
+.disclaimer{text-align:center;color:#667080;font-size:11px;margin-top:7px}
+@keyframes b{0%,60%,100%{transform:translateY(0);opacity:.55}30%{transform:translateY(-4px);opacity:1}}
+@media(max-width:760px){
+.sidebar{display:none}.mobile-menu{display:inline-grid;place-items:center}
+.topbar{padding:0 9px}.composer-wrap{left:0;padding:25px 9px 10px}.chat-inner{width:calc(100% - 18px);padding-top:18px}.msg{padding:19px 5px}.suggestions{grid-template-columns:1fr}.welcome{padding-top:8vh}.welcome h1{font-size:27px}
+}
+
+    .platform-switch {
+      display: flex;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 5px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.025);
+      border-radius: 14px;
+      width: fit-content;
+    }
+    .platform-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 9px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      transition: .2s ease;
+    }
+    .platform-btn:hover { color: var(--text); background: rgba(255,255,255,.05); }
+    .platform-btn.active {
+      color: white;
+      background: #24242b;
+      box-shadow: 0 2px 10px rgba(0,0,0,.18);
+    }
+    .platform-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div>IdeaBoost<span>Reseaux</span></div><button class="icon-btn" title="Réduire">‹</button></div>
+    <button class="new-chat" id="newChat">＋ <span>Nouvelle conversation</span></button>
+    <div class="section-label">Conversations</div>
+    <div class="history" id="history"></div>
+    <div class="account"><button class="account-btn">◯ &nbsp; Compte gratuit</button></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="model"><button class="icon-btn mobile-menu" id="mobileMenu">☰</button> IdeaBoost AI <small>· Créateur</small></div>
+      <div class="top-actions"><button class="icon-btn" title="Partager">↗</button><button class="icon-btn" title="Plus">•••</button></div>
+    </header>
+
+    <section class="chat" id="chat">
+      <div class="chat-inner" id="messages">
+        <div class="welcome" id="welcome">
+          <div class="logo-mark">✦</div>
+          <h1>Comment puis-je t'aider ?</h1>
+          <p>Transforme tes idées en contenus pour TikTok, YouTube et Instagram avec IdeaBoost AI.</p>
+          <div class="suggestions">
+            <button class="suggestion" data-prompt="Donne-moi 10 idées de vidéos TikTok sur Minecraft"><b>💡 Trouver des idées</b><span>Générer des concepts originaux</span></button>
+            <button class="suggestion" data-prompt="Crée un script de 45 secondes pour une vidéo sur le gaming"><b>🎬 Écrire un script</b><span>Créer une structure de vidéo</span></button>
+            <button class="suggestion" data-prompt="Donne-moi 20 noms pour une chaîne YouTube de gaming"><b>✨ Trouver un nom</b><span>Des noms mémorables</span></button>
+            <button class="suggestion" data-prompt="Crée un calendrier de contenu pour 7 jours sur TikTok"><b>📅 Planifier</b><span>Organiser tes prochaines publications</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+        <div class="platform-switch" role="group" aria-label="Choisir une plateforme">
+          <button class="platform-btn active" data-platform="YouTube" type="button">▶ YouTube</button>
+          <button class="platform-btn" data-platform="TikTok" type="button">♪ TikTok</button>
+          <button class="platform-btn" data-platform="Instagram" type="button">◎ Instagram</button>
+        </div>
+
+        <div class="composer-wrap">
+      <div class="composer">
+        <textarea id="input" rows="1" placeholder="Message IdeaBoost AI..."></textarea>
+        <div class="composer-row">
+          <div class="tools">
+            <button class="tool" id="attach">＋ Ajouter</button>
+            <button class="tool" id="platform">◉ TikTok</button>
+          </div>
+          <button class="send" id="send" disabled>↑</button>
+        </div>
+      </div>
+      <div class="disclaimer">IdeaBoost AI peut faire des erreurs. Vérifie les informations importantes.</div>
+    </div>
+  </main>
+</div>
+
+<script>
+const input=document.getElementById("input"),send=document.getElementById("send"),messages=document.getElementById("messages"),welcome=document.getElementById("welcome"),history=document.getElementById("history");
+let chats=JSON.parse(localStorage.getItem("ideaBoostChats")||"[]"), currentTitle="Nouvelle conversation";
+
+function save(){localStorage.setItem("ideaBoostChats",JSON.stringify(chats.slice(-20)))}
+function renderHistory(){
+ history.innerHTML="";
+ chats.slice().reverse().forEach((c,i)=>{
+   const b=document.createElement("div");b.className="history-item";b.innerHTML="<span>◷</span><span></span>";b.lastElementChild.textContent=c.title;
+   b.onclick=()=>{messages.innerHTML=""; c.messages.forEach(m=>addMessage(m.role,m.text,false)); currentTitle=c.title};history.appendChild(b)
+ })
+}
+function addMessage(role,text,saveIt=true){
+ welcome?.remove();
+ const el=document.createElement("div");el.className="msg "+role;
+ const avatar=role==="ai"?"AI":"Toi";
+ el.innerHTML=`<div class="avatar">${avatar}</div><div class="content"></div>`;
+ el.querySelector(".content").innerHTML=role==="ai"?text:escape(text);
+ messages.appendChild(el);
+ document.getElementById("chat").scrollTop=document.getElementById("chat").scrollHeight;
+ if(saveIt){let c=chats.find(x=>x.title===currentTitle);if(!c){c={title:currentTitle,messages:[]};chats.push(c)}c.messages.push({role,text});save();renderHistory()}
+}
+function escape(s){return s.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]))}
+async function respond(text){
+  const typing = document.createElement("div");
+  typing.className = "msg ai";
+  typing.innerHTML = '<div class="avatar">AI</div><div class="content"><div class="typing"><i></i><i></i><i></i></div></div>';
+  messages.appendChild(typing);
+  document.getElementById("chat").scrollTop = document.getElementById("chat").scrollHeight;
+
+  try {
+    const response = await fetch("http://localhost:3000/api/chat", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        message: text,
+        platform: selectedPlatform
+      })
+    });
+
+    const data = await response.json();
+    typing.remove();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Erreur du serveur");
+    }
+
+    addMessage("ai", formatAI(data.reply));
+  } catch (error) {
+    typing.remove();
+    addMessage("ai",
+      `<p><strong>Connexion à l'IA impossible pour le moment.</strong></p>
+       <p>${escape(error.message || "Vérifie que le serveur IdeaBoost est lancé.")}</p>
+       <p>Le site est bien configuré : il faut maintenant lancer le serveur avec la clé API.</p>`
+    );
+  }
+}
+
+function formatAI(text){
+  return escape(text)
+    .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+    .replace(/\n\n/g, "</p><p>")
+    .replace(/\n/g, "<br>");
+}
+function sendMessage(){
+ const text=input.value.trim();if(!text)return;
+ if(currentTitle==="Nouvelle conversation"){currentTitle=text.slice(0,38)+(text.length>38?"…":"")}
+ addMessage("user",text);input.value="";resize();send.disabled=true;respond(text, selectedPlatform);
+}
+function resize(){input.style.height="auto";input.style.height=Math.min(input.scrollHeight,180)+"px"}
+input.addEventListener("input",()=>{resize();send.disabled=!input.value.trim()});
+input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage()}});
+send.onclick=sendMessage;
+document.querySelectorAll(".suggestion").forEach(b=>b.onclick=()=>{input.value=b.dataset.prompt;resize();send.disabled=false;sendMessage()});
+document.getElementById("newChat").onclick=()=>{messages.innerHTML="";currentTitle="Nouvelle conversation";location.hash="new";location.reload()};
+document.getElementById("platform").onclick=()=>{this};
+renderHistory();
+
+    // Sélecteur YouTube / TikTok / Instagram
+const platformButtons = document.querySelectorAll(".platform-btn");
+const platformTool = document.getElementById("platform");
+
+let selectedPlatform = "YouTube";
+
+const placeholders = {
+  YouTube: "Ex : donne-moi 10 idées de vidéos YouTube...",
+  TikTok: "Ex : donne-moi 10 idées de TikTok...",
+  Instagram: "Ex : donne-moi 10 idées de Reels Instagram..."
+};
+
+platformButtons.forEach(btn => {
+  btn.addEventListener("click", () => {
+    selectedPlatform = btn.dataset.platform;
+    platformButtons.forEach(b => b.classList.toggle("active", b === btn));
+    platformTool.textContent = "◉ " + selectedPlatform;
+    input.placeholder = placeholders[selectedPlatform];
+  });
+});
+
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "ideaboostreseaux",
+  "version": "1.0.0",
+  "private": true,
+  "description": "IdeaBoostReseaux avec une vraie IA Gemini",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
