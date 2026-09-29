@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IdeaBoostReseaux — Assistant créateur</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:#0b0d12;
+    color:#f5f7fb;
+    min-height:100vh;
+}
+
+button,input,select{
+    font:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+.hidden{
+    display:none!important;
+}
+
+/* =========================
+   ACCUEIL
+========================= */
+
+.home{
+    min-height:100vh;
+    padding:24px;
+}
+
+.home-nav{
+    max-width:1150px;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:10px 0;
+}
+
+.logo{
+    font-size:21px;
+    font-weight:800;
+}
+
+.logo span{
+    color:#8b5cf6;
+}
+
+.nav-button{
+    border:1px solid #303442;
+    background:#171a22;
+    color:white;
+    padding:10px 16px;
+    border-radius:10px;
+}
+
+.hero{
+    max-width:950px;
+    margin:80px auto 60px;
+    text-align:center;
+}
+
+.badge{
+    display:inline-block;
+    background:#171321;
+    border:1px solid #38245d;
+    color:#b99aff;
+    padding:8px 14px;
+    border-radius:30px;
+    font-size:14px;
+    margin-bottom:22px;
+}
+
+.hero h1{
+    font-size:clamp(42px,7vw,76px);
+    line-height:1.02;
+    letter-spacing:-3px;
+    margin-bottom:24px;
+}
+
+.hero h1 span{
+    color:#8b5cf6;
+}
+
+.hero p{
+    max-width:700px;
+    margin:auto;
+    color:#aeb4c2;
+    font-size:19px;
+    line-height:1.6;
+}
+
+.main-cta{
+    margin-top:32px;
+    border:0;
+    background:#8b5cf6;
+    color:white;
+    padding:15px 25px;
+    border-radius:12px;
+    font-weight:700;
+    font-size:16px;
+    box-shadow:0 10px 30px rgba(139,92,246,.22);
+}
+
+.main-cta:hover{
+    background:#7c4ee8;
+}
+
+.trust{
+    margin-top:18px;
+    color:#777f91;
+    font-size:13px;
+}
+
+.features{
+    max-width:1100px;
+    margin:0 auto 70px;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.section-title h2{
+    font-size:32px;
+    margin-bottom:10px;
+}
+
+.section-title p{
+    color:#858d9d;
+}
+
+.feature-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+}
+
+.feature{
+    background:#12151c;
+    border:1px solid #242936;
+    border-radius:16px;
+    padding:24px;
+}
+
+.feature-icon{
+    font-size:28px;
+    margin-bottom:15px;
+}
+
+.feature h3{
+    margin-bottom:9px;
+}
+
+.feature p{
+    color:#8d95a5;
+    line-height:1.5;
+    font-size:14px;
+}
+
+.examples{
+    max-width:950px;
+    margin:0 auto 80px;
+}
+
+.example-list{
+    display:grid;
+    gap:12px;
+}
+
+.example{
+    background:#12151c;
+    border:1px solid #242936;
+    border-radius:12px;
+    padding:16px 18px;
+    color:#c7ccd7;
+}
+
+.example span{
+    color:#8b5cf6;
+    font-weight:bold;
+}
+
+/* =========================
+   APPLICATION
+========================= */
+
+.app{
+    min-height:100vh;
+    display:flex;
+}
+
+.sidebar{
+    width:260px;
+    background:#0f1117;
+    border-right:1px solid #252936;
+    padding:18px;
+    display:flex;
+    flex-direction:column;
+}
+
+.new-chat{
+    margin-top:25px;
+    width:100%;
+    padding:12px;
+    background:#181b24;
+    border:1px solid #303544;
+    color:white;
+    border-radius:10px;
+}
+
+.history-title{
+    color:#777f90;
+    font-size:12px;
+    text-transform:uppercase;
+    margin:25px 5px 10px;
+}
+
+.history{
+    overflow:auto;
+}
+
+.history-item{
+    padding:10px;
+    border-radius:8px;
+    margin-bottom:5px;
+    color:#c2c7d2;
+    cursor:pointer;
+    font-size:14px;
+}
+
+.history-item:hover{
+    background:#191c25;
+}
+
+.app-main{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    min-width:0;
+}
+
+.topbar{
+    height:60px;
+    border-bottom:1px solid #252936;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 20px;
+}
+
+.back-home{
+    border:1px solid #303442;
+    background:#171a22;
+    color:white;
+    padding:8px 12px;
+    border-radius:8px;
+}
+
+.chat{
+    flex:1;
+    overflow:auto;
+    padding:35px 20px 130px;
+}
+
+.welcome{
+    max-width:850px;
+    margin:30px auto;
+    text-align:center;
+}
+
+.welcome h2{
+    font-size:34px;
+    margin-bottom:12px;
+}
+
+.welcome p{
+    color:#8d95a5;
+    margin-bottom:25px;
+}
+
+.platforms{
+    display:flex;
+    justify-content:center;
+    gap:8px;
+    margin-bottom:25px;
+}
+
+.platforms select{
+    background:#171a22;
+    border:1px solid #303442;
+    color:white;
+    padding:10px 14px;
+    border-radius:9px;
+}
+
+.modes{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:8px;
+}
+
+.mode-button{
+    background:#151821;
+    border:1px solid #2d3240;
+    color:#c9ced8;
+    padding:10px 13px;
+    border-radius:9px;
+}
+
+.mode-button.active{
+    background:#28194a;
+    border-color:#8b5cf6;
+    color:white;
+}
+
+.message{
+    max-width:850px;
+    margin:0 auto 20px;
+    padding:16px 18px;
+    border-radius:12px;
+    line-height:1.55;
+    white-space:pre-wrap;
+}
+
+.user-message{
+    background:#191d27;
+    margin-left:auto;
+}
+
+.bot-message{
+    background:#12151c;
+    border:1px solid #242936;
+}
+
+.input-area{
+    position:fixed;
+    bottom:0;
+    left:260px;
+    right:0;
+    background:linear-gradient(transparent,#0b0d12 30%);
+    padding:20px;
+}
+
+.input-box{
+    max-width:850px;
+    margin:auto;
+    display:flex;
+    gap:8px;
+    background:#151821;
+    border:1px solid #303544;
+    padding:8px;
+    border-radius:14px;
+}
+
+.input-box input{
+    flex:1;
+    background:transparent;
+    border:0;
+    outline:none;
+    color:white;
+    padding:10px;
+}
+
+.send{
+    border:0;
+    background:#8b5cf6;
+    color:white;
+    width:42px;
+    height:42px;
+    border-radius:10px;
+}
+.site-footer{
+    max-width:1100px;
+    margin:0 auto;
+    padding:45px 20px 25px;
+    border-top:1px solid #242936;
+    text-align:center;
+}
+
+.footer-logo{
+    font-size:20px;
+    font-weight:800;
+    margin-bottom:10px;
+}
+
+.footer-logo span{
+    color:#8b5cf6;
+}
+
+.site-footer p{
+    color:#7f8797;
+    font-size:14px;
+    margin-bottom:20px;
+}
+
+.footer-links{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin-bottom:25px;
+}
+
+.footer-links button{
+    background:transparent;
+    border:0;
+    color:#aeb4c2;
+    cursor:pointer;
+}
+
+.footer-links button:hover{
+    color:#8b5cf6;
+}
+
+.footer-bottom{
+    color:#5f6675;
+    font-size:12px;
+}
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:750px){
+
+    .home{
+        padding:18px;
+    }
+
+    .hero{
+        margin:55px auto 50px;
+    }
+
+    .hero h1{
+        letter-spacing:-2px;
+    }
+
+    .hero p{
+        font-size:16px;
+    }
+
+    .feature-grid{
+        grid-template-columns:1fr;
+    }
+
+    .sidebar{
+        display:none;
+    }
+
+    .input-area{
+        left:0;
+        padding:12px;
+    }
+
+    .chat{
+        padding-bottom:100px;
+    }
+
+    .topbar{
+        padding:0 12px;
+    }
+
+    .welcome h2{
+        font-size:27px;
+    }
+
+    .platforms{
+        flex-wrap:wrap;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     ACCUEIL
+========================= -->
+
+<section id="home" class="home">
+
+    <nav class="home-nav">
+        <div class="logo">🚀 IdeaBoost<span>Reseaux</span></div>
+
+        <button class="nav-button" onclick="openApp()">
+            Ouvrir l'assistant
+        </button>
+    </nav>
+
+    <div class="hero">
+
+        <div class="badge">
+            ✨ Assistant gratuit pour créateurs
+        </div>
+
+        <h1>
+            Crée de meilleures vidéos
+            <span>en quelques secondes.</span>
+        </h1>
+
+        <p>
+            Trouve des idées, crée des hooks, prépare tes scripts,
+            améliore tes titres et organise ton contenu pour
+            YouTube, TikTok et Instagram.
+        </p>
+
+        <button class="main-cta" onclick="openApp()">
+            Commencer gratuitement →
+        </button>
+
+        <div class="trust">
+            Gratuit • Sans API • YouTube • TikTok • Instagram
+        </div>
+
+    </div>
+
+    <section class="features">
+
+        <div class="section-title">
+            <h2>Tout ce qu'il faut pour créer</h2>
+            <p>Un seul endroit pour préparer ton contenu.</p>
+        </div>
+
+        <div class="feature-grid">
+
+            <div class="feature">
+                <div class="feature-icon">💡</div>
+                <h3>Idées</h3>
+                <p>
+                    Génère rapidement des idées de contenus
+                    adaptées à ton sujet.
+                </p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">🪝</div>
+                <h3>Hooks</h3>
+                <p>
+                    Trouve des débuts de vidéos capables
+                    d'attirer l'attention.
+                </p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">🎬</div>
+                <h3>Scripts</h3>
+                <p>
+                    Prépare une structure claire pour
+                    tes prochaines vidéos.
+                </p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">📝</div>
+                <h3>Titres</h3>
+                <p>
+                    Crée plusieurs propositions de titres
+                    pour tes contenus.
+                </p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">#️⃣</div>
+                <h3>Hashtags</h3>
+                <p>
+                    Prépare des listes de hashtags
+                    correspondant à ton sujet.
+                </p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">📅</div>
+                <h3>Calendrier</h3>
+                <p>
+                    Organise tes idées dans un planning
+                    simple de publication.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="examples">
+
+        <div class="section-title">
+            <h2>Tu peux lui demander...</h2>
+            <p>Écris simplement ce dont tu as besoin.</p>
+        </div>
+
+        <div class="example-list">
+
+            <div class="example">
+                <span>💡</span>
+                Donne-moi 10 idées de vidéos sur le football
+            </div>
+
+            <div class="example">
+                <span>🪝</span>
+                Donne-moi des hooks pour une vidéo gaming
+            </div>
+
+            <div class="example">
+                <span>🎬</span>
+                Fais-moi un script pour une vidéo de cuisine
+            </div>
+
+            <div class="example">
+                <span>📅</span>
+                Crée-moi un calendrier TikTok pour 7 jours
+            </div>
+
+        </div>
+
+  <footer class="site-footer">
+
+    <div class="footer-logo">
+        🚀 IdeaBoost<span>Reseaux</span>
+    </div>
+
+    <p>
+        Ton assistant de création de contenu,
+        simple, gratuit et accessible à tous.
+    </p>
+
+    <div class="footer-links">
+        <button onclick="showHome()">Accueil</button>
+        <button onclick="openApp()">Assistant</button>
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 IdeaBoostReseaux · Assistant local · Sans API
+    </div>
+
+</footer>  </section>
+
+</section>
+
+
+<!-- =========================
+     APPLICATION
+========================= -->
+
+<section id="app" class="app hidden">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            🚀 IdeaBoost<span>Reseaux</span>
+        </div>
+
+        <button class="new-chat" onclick="newChat()">
+            ＋ Nouvelle conversation
+        </button>
+
+        <div class="history-title">
+            Conversations
+        </div>
+
+        <div id="history" class="history"></div>
+
+    </aside>
+
+
+    <main class="app-main">
+
+        <div class="topbar">
+
+            <strong>Assistant créateur</strong>
+
+            <button class="back-home" onclick="showHome()">
+                ← Accueil
+            </button>
+
+        </div>
+
+
+        <div id="chat" class="chat">
+
+            <div id="welcome" class="welcome">
+
+                <h2>Que veux-tu créer aujourd'hui ? 🚀</h2>
+
+                <p>
+                    Choisis une plateforme et un type de contenu.
+                </p>
+
+                <div class="platforms">
+
+                    <select id="platform">
+
+                        <option value="YouTube">
+                            YouTube
+                        </option>
+
+                        <option value="TikTok">
+                            TikTok
+                        </option>
+
+                        <option value="Instagram">
+                            Instagram
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="modes">
+
+                    <button class="mode-button active"
+                        onclick="selectMode('ideas',this)">
+                        💡 Idées
+                    </button>
+
+                    <button class="mode-button"
+                        onclick="selectMode('hooks',this)">
+                        🪝 Hooks
+                    </button>
+
+                    <button class="mode-button"
+                        onclick="selectMode('scripts',this)">
+                        🎬 Scripts
+                    </button>
+
+                    <button class="mode-button"
+                        onclick="selectMode('titles',this)">
+                        📝 Titres
+                    </button>
+
+                    <button class="mode-button"
+                        onclick="selectMode('hashtags',this)">
+                        #️⃣ Hashtags
+                    </button>
+
+                    <button class="mode-button"
+                        onclick="selectMode('calendar',this)">
+                        📅 Calendrier
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="input-area">
+
+            <div class="input-box">
+
+                <input
+                    id="userInput"
+                    type="text"
+                    placeholder="Ex : donne-moi des idées sur le football..."
+                    onkeydown="handleKey(event)"
+                >
+
+                <button class="send" onclick="sendMessage()">
+                    ➤
+                </button>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</section>
+
+
+<script>
+
+let currentMode = "ideas";
+let conversations =
+    JSON.parse(localStorage.getItem("ideaBoostConversations") || "[]");
+
+let currentConversation = [];
+
+
+
+/*
+   =========================
+   NAVIGATION
+   ========================= */
+
+
+function openApp(){
+
+    const home = document.getElementById("home");
+    const app = document.getElementById("app");
+
+    if(!home || !app){
+        alert("Erreur : une partie du site est introuvable.");
+        return;
+    }
+
+    home.classList.add("hidden");
+    app.classList.remove("hidden");
+
+    loadHistory();
+
+    const input = document.getElementById("userInput");
+
+    if(input){
+        setTimeout(function(){
+            input.focus();
+        },100);
+    }
+}
+
+function showHome(){
+
+    document.getElementById("app").classList.add("hidden");
+    document.getElementById("home").classList.remove("hidden");
+
+}
+
+
+/* =========================
+   MODES
+========================= */
+
+function selectMode(mode,button){
+
+    currentMode = mode;
+
+    document.querySelectorAll(".mode-button")
+        .forEach(b => b.classList.remove("active"));
+
+    button.classList.add("active");
+}
+
+
+/* =========================
+   CLAVIER
+========================= */
+
+function handleKey(event){
+
+    if(event.key === "Enter"){
+        sendMessage();
+    }
+
+}
+
+
+/* =========================
+   MESSAGE
+========================= */
+
+function addMessage(text,type){
+
+    const chat = document.getElementById("chat");
+
+    const message = document.createElement("div");
+
+    message.className =
+        "message " +
+        (type === "user"
+        ? "user-message"
+        : "bot-message");
+
+    message.textContent = text;
+
+    chat.appendChild(message);
+
+    chat.scrollTop = chat.scrollHeight;
+}
+
+
+/* =========================
+   DETECTION SUJET
+========================= */
+
+function detectSubject(text){
+
+    const t = text.toLowerCase();
+
+    if(t.includes("football") ||
+       t.includes("foot")){
+        return "football";
+    }
+
+    if(t.includes("gaming") ||
+       t.includes("jeu vidéo") ||
+       t.includes("minecraft") ||
+       t.includes("fortnite")){
+        return "gaming";
+    }
+
+    if(t.includes("cuisine") ||
+       t.includes("recette") ||
+       t.includes("cuisiner")){
+        return "cuisine";
+    }
+
+    if(t.includes("sport") ||
+       t.includes("musculation") ||
+       t.includes("basket") ||
+       t.includes("tennis")){
+        return "sport";
+    }
+
+    if(t.includes("mode") ||
+       t.includes("vêtement") ||
+       t.includes("style")){
+        return "mode";
+    }
+
+    if(t.includes("voyage") ||
+       t.includes("vacances")){
+        return "voyage";
+    }
+
+    if(t.includes("musique") ||
+       t.includes("chanson")){
+        return "musique";
+    }
+
+    if(t.includes("étude") ||
+       t.includes("école") ||
+       t.includes("révision")){
+        return "études";
+    }
+
+    return "général";
+}
+
+
+/* =========================
+   GENERATEUR
+========================= */
+
+function generateAnswer(text,platform){
+
+    const subject = detectSubject(text);
+
+    if(currentMode === "ideas"){
+
+        return `💡 10 idées de contenus sur ${subject} pour ${platform} :
+
+1. Les 5 choses que personne ne te dit sur ${subject}
+2. 3 erreurs à éviter quand on débute
+3. Le défi ultime autour de ${subject}
+4. Ce que j'aurais aimé savoir avant de commencer
+5. 5 astuces simples à tester aujourd'hui
+6. Une comparaison entre deux façons de faire
+7. Les meilleures habitudes à adopter
+8. Une idée reçue expliquée simplement
+9. Un challenge de 7 jours
+10. Ma réaction à une situation surprenante
+
+💡 Conseil : choisis une idée qui peut être expliquée rapidement et clairement.`;
+    }
+
+
+    if(currentMode === "hooks"){
+
+        return `🪝 Hooks pour ${platform} sur ${subject} :
+
+1. "Personne ne parle de cette astuce..."
+2. "Si tu débutes dans ${subject}, regarde ça."
+3. "J'aurais aimé connaître ça beaucoup plus tôt."
+4. "Voici l'erreur que presque tout le monde fait."
+5. "Tu fais probablement ça sans t'en rendre compte."
+6. "Teste ça la prochaine fois."
+7. "En 30 secondes, je vais t'expliquer..."
+8. "Voici ce que j'aurais fait différemment."
+
+💡 Astuce : commence directement par l'information intéressante.`;
+    }
+
+
+    if(currentMode === "scripts"){
+
+        return `🎬 Script court sur ${subject} :
+
+HOOK
+"Tu veux progresser dans ${subject} ? Voici 3 choses à connaître."
+
+PARTIE 1
+"Premièrement : commence par une chose simple et reste régulier."
+
+PARTIE 2
+"Deuxièmement : regarde ce qui fonctionne et adapte-le à ton style."
+
+PARTIE 3
+"Troisièmement : teste, analyse et améliore ton prochain contenu."
+
+CONCLUSION
+"Si tu veux d'autres conseils sur ${subject}, pense à suivre le compte."
+
+📱 Format conseillé : vidéo courte pour ${platform}.`;
+    }
+
+
+    if(currentMode === "titles"){
+
+        return `📝 Titres possibles sur ${subject} :
+
+1. 5 choses à savoir sur ${subject}
+2. L'erreur que tout le monde fait
+3. J'ai testé cette méthode
+4. Voici ce qui fonctionne vraiment
+5. Tu dois connaître cette astuce
+6. Ce que personne ne t'explique
+7. 7 conseils pour progresser
+8. Débutant ? Commence par ça
+9. J'aurais aimé savoir ça avant
+10. La méthode simple pour commencer`;
+    }
+
+
+    if(currentMode === "hashtags"){
+
+        return `#️⃣ Hashtags autour de ${subject} :
+
+#${subject.replaceAll(" ","")}
+#conseils
+#astuces
+#creator
+#contentcreator
+#video
+#reels
+#shorts
+#tiktok
+#youtube
+#instagram
+
+💡 Utilise uniquement les hashtags réellement liés à ton contenu.`;
+    }
+
+
+    if(currentMode === "calendar"){
+
+        return `📅 Calendrier de contenu — 7 jours
+
+Jour 1 → 💡 Une idée simple sur ${subject}
+Jour 2 → 🪝 Une vidéo avec un hook fort
+Jour 3 → 🎬 Un mini-script éducatif
+Jour 4 → 📝 Une vidéo avec un titre intriguant
+Jour 5 → 💡 Une astuce pratique
+Jour 6 → 🎬 Une réaction ou expérience
+Jour 7 → 📊 Un bilan ou une question à ta communauté
+
+Plateforme : ${platform}
+
+💡 Conseil : garde une structure régulière pour faciliter ta création.`;
+    }
+
+
+    return `Voici une idée de contenu autour de "${text}" pour ${platform} :
+
+💡 Idée :
+Transforme ton sujet en une vidéo courte avec une accroche dès les premières secondes.
+
+🪝 Hook :
+"Voici ce que tu dois absolument savoir..."
+
+🎬 Structure :
+1. Accroche
+2. Explication
+3. Exemple
+4. Conclusion
+
+📝 Titre :
+"Voici ce que personne ne t'explique..."`;
+}
+
+
+/* =========================
+   ENVOI
+========================= */
+
+function sendMessage(){
+
+    const input =
+        document.getElementById("userInput");
+
+    const text = input.value.trim();
+
+    if(!text){
+        return;
+    }
+
+    const platform =
+        document.getElementById("platform").value;
+
+    document.getElementById("welcome")
+        ?.remove();
+
+    addMessage(text,"user");
+
+    currentConversation.push({
+        role:"user",
+        text:text
+    });
+
+    input.value = "";
+
+    setTimeout(function(){
+
+        const answer =
+            generateAnswer(text,platform);
+
+        addMessage(answer,"bot");
+
+        currentConversation.push({
+            role:"bot",
+            text:answer
+        });
+
+        saveConversation();
+
+    },500);
+
+}
+
+
+/* =========================
+   NOUVELLE CONVERSATION
+========================= */
+
+function newChat(){
+
+    currentConversation = [];
+
+    document.getElementById("chat").innerHTML = `
+        <div id="welcome" class="welcome">
+
+            <h2>Que veux-tu créer aujourd'hui ? 🚀</h2>
+
+            <p>
+                Choisis une plateforme et un type de contenu.
+            </p>
+
+            <div class="platforms">
+
+                <select id="platform">
+
+                    <option value="YouTube">YouTube</option>
+                    <option value="TikTok">TikTok</option>
+                    <option value="Instagram">Instagram</option>
+
+                </select>
+
+            </div>
+
+            <div class="modes">
+
+                <button class="mode-button active"
+                    onclick="selectMode('ideas',this)">
+                    💡 Idées
+                </button>
+
+                <button class="mode-button"
+                    onclick="selectMode('hooks',this)">
+                    🪝 Hooks
+                </button>
+
+                <button class="mode-button"
+                    onclick="selectMode('scripts',this)">
+                    🎬 Scripts
+                </button>
+
+                <button class="mode-button"
+                    onclick="selectMode('titles',this)">
+                    📝 Titres
+                </button>
+
+                <button class="mode-button"
+                    onclick="selectMode('hashtags',this)">
+                    #️⃣ Hashtags
+                </button>
+
+                <button class="mode-button"
+                    onclick="selectMode('calendar',this)">
+                    📅 Calendrier
+                </button>
+
+            </div>
+
+        </div>
+    `;
+
+    currentMode = "ideas";
+}
+
+
+/* =========================
+   SAUVEGARDE
+========================= */
+
+function saveConversation(){
+
+    if(currentConversation.length === 0){
+        return;
+    }
+
+    const firstUser =
+        currentConversation.find(x => x.role === "user");
+
+    if(!firstUser){
+        return;
+    }
+
+    const title =
+        firstUser.text.substring(0,35);
+
+    const conversation = {
+        id:Date.now(),
+        title:title,
+        messages:currentConversation
+    };
+
+    conversations.unshift(conversation);
+
+    conversations =
+        conversations.slice(0,20);
+
+    localStorage.setItem(
+        "ideaBoostConversations",
+        JSON.stringify(conversations)
+    );
+
+    loadHistory();
+}
+
+
+/* =========================
+   HISTORIQUE
+========================= */
+
+function loadHistory(){
+
+    const history =
+        document.getElementById("history");
+
+    if(!history){
+        return;
+    }
+
+    history.innerHTML = "";
+
+    conversations.forEach(function(conv){
+
+        const item =
+            document.createElement("div");
+
+        item.className = "history-item";
+
+        item.textContent =
+            "💬 " + conv.title;
+
+        item.onclick = function(){
+            loadConversation(conv.id);
+        };
+
+        history.appendChild(item);
+
+    });
+
+}
+
+
+/* =========================
+   CHARGER CONVERSATION
+========================= */
+
+function loadConversation(id){
+
+    const conv =
+        conversations.find(c => c.id === id);
+
+    if(!conv){
+        return;
+    }
+
+    currentConversation =
+        conv.messages || [];
+
+    document.getElementById("chat").innerHTML = "";
+
+    currentConversation.forEach(function(message){
+
+        addMessage(
+            message.text,
+            message.role
+        );
+
+    });
+
+}
+
+
+/* =========================
+   DEMARRAGE
+========================= */
+
+loadHistory();
+
+</script>
+
+</body>
+</html>
